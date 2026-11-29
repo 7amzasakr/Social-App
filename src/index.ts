@@ -1,0 +1,69 @@
+import express, { type NextFunction, type Request, type Response } from "express"
+import userRouter,{routes as userRoutes} from "./modules/user/user.controller"
+import { PORT } from "./config/config"
+import { DBConnection } from "./DB/mongo.connection"
+import { userModel } from "./DB/models/user.model"
+import type { IError } from "./utils/security/error.handel"
+import s3Services from "./aws/s3.services"
+import { promisify } from "node:util"
+import { pipeline } from "node:stream"
+import morgan from "morgan"
+
+const createWritePipe = promisify(pipeline)
+
+
+const app = express()
+app.use(express.json())
+DBConnection()
+app.use(morgan("dev"))
+
+
+app.get("/",(req,res,next)=>{
+    res.status(200).json({
+        msg : "social media app"
+    })
+})
+
+
+
+app.get("/hooks",async(req,res)=>{
+    const user = new userModel({
+        fullname : "hamza aa",
+        email :"a@gmail.com",
+        password : "asfv",
+        userName: "jkmng",
+        phone : "0441"
+    })
+
+    await user.save()
+    res.json({msg:"Done q"})
+    // const data = await user.save()
+    // res.json({data})
+
+    
+})
+
+app.use(userRoutes.base,userRouter)
+// app.use("/uploads",express.static("./uploads"))
+
+
+app.get("/uploads/*keys",async(req,res)=>{
+    const path = req.params.keys.join("/")
+    const {Body} = await s3Services.getFile({Key:path})
+    return createWritePipe(Body as NodeJS.ReadableStream,res)
+})
+
+
+
+
+
+app.use((err:IError,req:Request,res:Response,next:NextFunction)=>{
+    res.status(err.statusCode || 500).json({
+        msg:err.message,
+        statusCode : err.statusCode
+    })
+})
+
+app.listen(PORT,()=>{
+   console.log("server is running on port ",PORT);    
+})
