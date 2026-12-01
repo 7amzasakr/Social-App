@@ -19,3 +19,9 @@ export const userSessionJwtIdPrefixKey = (userId:string | Types.ObjectId)=>{
 export const userSessionJwtIdKey = (userId :string | Types.ObjectId, jwtid:string) =>{
     return `${userSessionJwtIdPrefixKey(userId)}:${jwtid}`
 }
+
+export const loginAttemptsKey = (userId : string | Types.ObjectId)=>
+    `socialApp:users:${userId}:login:attempts`
+
+export const loginBlockKey = (userId : string| Types.ObjectId)=>
+    `socialApp:users:${userId}:login:block`

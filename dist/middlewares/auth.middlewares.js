@@ -52,6 +52,6 @@ const auth = async (req, res, next) => {
     const { jti, user } = await (0, exports.decodeToken)({ authorization, tokenType: TokenEnum.access });
     req.user = user;
     req.jti = jti;
-    // next()
+    next();
 };
 exports.auth = auth;

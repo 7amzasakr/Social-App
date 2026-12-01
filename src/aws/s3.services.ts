@@ -137,4 +137,6 @@ class S3Config {
 
 }
 
-export default new S3Config
+// export default new S3Config
+
+export const s3Config = new S3Config()

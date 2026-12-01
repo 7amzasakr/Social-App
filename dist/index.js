@@ -41,11 +41,15 @@ const user_controller_1 = __importStar(require("./modules/user/user.controller")
 const config_1 = require("./config/config");
 const mongo_connection_1 = require("./DB/mongo.connection");
 const user_model_1 = require("./DB/models/user.model");
+// // import s3Services from "./aws/s3.services"
+// import { promisify } from "node:util"
+// import { pipeline } from "node:stream"
+const morgan_1 = __importDefault(require("morgan"));
+// const createWritePipe = promisify(pipeline)
 const app = (0, express_1.default)();
 app.use(express_1.default.json());
-app.use("/uploads", express_1.default.static("./uploads"));
 (0, mongo_connection_1.DBConnection)();
-// app.use(morgan("dev"))
+app.use((0, morgan_1.default)("dev"));
 app.get("/", (req, res, next) => {
     res.status(200).json({
         msg: "social media app"
@@ -65,6 +69,13 @@ app.get("/hooks", async (req, res) => {
     // res.json({data})
 });
 app.use(user_controller_1.routes.base, user_controller_1.default);
+// app.use("/uploads",express.static("./uploads"))
+//_____________________________________AWS___________________________________
+// app.get("/uploads/*keys",async(req,res)=>{
+//     const path = req.params.keys.join("/")
+//     const {Body} = await s3Services.getFile({Key:path})
+//     return createWritePipe(Body as NodeJS.ReadableStream,res)
+// })
 app.use((err, req, res, next) => {
     res.status(err.statusCode || 500).json({
         msg: err.message,

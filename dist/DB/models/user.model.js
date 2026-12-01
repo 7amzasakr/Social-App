@@ -10,11 +10,13 @@ const userSchema = new mongoose_1.Schema({
         type: String,
         required: true,
         min: 2,
-        max: 5
+        max: 50
     },
     lastName: {
         type: String,
-        required: true
+        required: true,
+        min: 2,
+        max: 50
     },
     email: {
         type: String,
@@ -24,7 +26,7 @@ const userSchema = new mongoose_1.Schema({
     password: {
         type: String,
         required: function () {
-            this.provider == user_types_1.ProviderEnum.system ? true : false;
+            return this.provider == user_types_1.ProviderEnum.system ? true : false;
         }
     },
     phone: {
@@ -48,11 +50,13 @@ const userSchema = new mongoose_1.Schema({
     },
     provider: {
         type: Number,
-        enum: user_types_1.ProviderEnum
+        enum: user_types_1.ProviderEnum,
+        default: user_types_1.ProviderEnum.system
     },
     role: {
         type: Number,
-        enum: user_types_1.RoleEnum
+        enum: user_types_1.RoleEnum,
+        default: user_types_1.RoleEnum.user
     },
     bio: String,
     userName: {
@@ -108,9 +112,9 @@ const userSchema = new mongoose_1.Schema({
     }
 });
 userSchema.pre(["save", "updateOne", "deleteOne"], { document: true, query: false }, async function () {
-    console.log(this.password);
-    console.log(this.isNew);
-    console.log(this.isDirectModified);
+    // console.log(this.password);
+    // console.log(this.isNew);
+    // console.log(this.isDirectModified);
     if (this.isNew || this.isModified("password")) {
         if (this.password) {
             this.password = await (0, hach_1.createHash)(this.password);
@@ -120,13 +124,13 @@ userSchema.pre(["save", "updateOne", "deleteOne"], { document: true, query: fals
 userSchema.pre(["findOne", "find", "findOneAndUpdate", "findOneAndDelete"], function () {
     // console.log();
     const query = this.getQuery();
-    console.log({
-        ...query, deletedAt: {
-            $exists: false
-        }
-    });
+    // console.log({
+    //     ...query,deletedAt : {
+    //         $exists : false
+    //     }
+    // });
     this.setQuery({});
-    console.log(this.getQuery());
+    console.log(query);
 });
 // userSchema.post("findOne",function(){
 //     this.setQuery({

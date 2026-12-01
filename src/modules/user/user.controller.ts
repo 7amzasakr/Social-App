@@ -10,7 +10,8 @@ export const routes = {
     base : "/users",
     signup : "/signup",//POST
     login : "/login", //POST
-    profile : "/me", //GET
+    profile : "/me", //GET,
+    confirmEmail : "/confirm-email", //POST
     profileImage : "/profile-image", //PATCH
 }
  
@@ -21,6 +22,15 @@ router.post(routes.signup,successRes(async(req,res)=>{
     return { 
         data
     }
+}))
+
+router.post(routes.confirmEmail,successRes(async(req , res)=>{
+    const {email, otp} = req.body 
+    const {data} = await userServices.confirmDataService({
+        email,
+        otp
+    })
+    return {data}
 }))
 
 router.post(routes.login,successRes(
@@ -65,4 +75,4 @@ router.patch(routes.profileImage, auth, uploadFile({storageType:StorageTypeEnum.
 ))
 
 
-export default router 
+export default router

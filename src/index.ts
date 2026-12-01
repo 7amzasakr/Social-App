@@ -4,12 +4,12 @@ import { PORT } from "./config/config"
 import { DBConnection } from "./DB/mongo.connection"
 import { userModel } from "./DB/models/user.model"
 import type { IError } from "./utils/security/error.handel"
-import s3Services from "./aws/s3.services"
-import { promisify } from "node:util"
-import { pipeline } from "node:stream"
+// // import s3Services from "./aws/s3.services"
+// import { promisify } from "node:util"
+// import { pipeline } from "node:stream"
 import morgan from "morgan"
 
-const createWritePipe = promisify(pipeline)
+// const createWritePipe = promisify(pipeline)
 
 
 const app = express()
@@ -47,11 +47,14 @@ app.use(userRoutes.base,userRouter)
 // app.use("/uploads",express.static("./uploads"))
 
 
-app.get("/uploads/*keys",async(req,res)=>{
-    const path = req.params.keys.join("/")
-    const {Body} = await s3Services.getFile({Key:path})
-    return createWritePipe(Body as NodeJS.ReadableStream,res)
-})
+//_____________________________________AWS___________________________________
+
+
+// app.get("/uploads/*keys",async(req,res)=>{
+//     const path = req.params.keys.join("/")
+//     const {Body} = await s3Services.getFile({Key:path})
+//     return createWritePipe(Body as NodeJS.ReadableStream,res)
+// })
 
 
 

@@ -66,5 +66,5 @@ export const auth = async (req : Request, res : Response, next : NextFunction)=>
     req.user = user
     req.jti = jti 
 
-    // next()
+    next()
 }

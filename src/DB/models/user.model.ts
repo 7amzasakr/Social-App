@@ -8,11 +8,13 @@ const userSchema = new Schema<IUser>({
         type : String,
         required : true,
         min : 2,
-        max : 5
+        max : 50
     },
     lastName : {
         type:String,
-        required:true
+        required:true,
+        min : 2,
+        max : 50
     },
     email :{
         type : String,
@@ -22,7 +24,7 @@ const userSchema = new Schema<IUser>({
     password :{
         type : String,
         required : function (this:IUser){
-            this.provider == ProviderEnum.system?true:false
+            return this.provider == ProviderEnum.system?true:false
         }
     },
     phone :{
@@ -46,11 +48,13 @@ const userSchema = new Schema<IUser>({
     },
     provider :{
         type : Number,
-        enum : ProviderEnum
+        enum : ProviderEnum,
+        default : ProviderEnum.system
     },
     role :{
         type : Number,
-        enum : RoleEnum
+        enum : RoleEnum,
+        default : RoleEnum.user
     },
     bio : String,
     userName: {
@@ -108,9 +112,9 @@ const userSchema = new Schema<IUser>({
 })
 
 userSchema.pre(["save","updateOne","deleteOne"],{document : true,query : false},async function(){
-    console.log(this.password);
-    console.log(this.isNew);
-    console.log(this.isDirectModified);
+    // console.log(this.password);
+    // console.log(this.isNew);
+    // console.log(this.isDirectModified);
     
     if(this.isNew || this.isModified("password")){
         if(this.password){
@@ -124,17 +128,17 @@ userSchema.pre(["findOne","find","findOneAndUpdate","findOneAndDelete"],function
    // console.log();
     const query = this.getQuery()
 
-    console.log({
-        ...query,deletedAt : {
-            $exists : false
-        }
-    });
+    // console.log({
+    //     ...query,deletedAt : {
+    //         $exists : false
+    //     }
+    // });
 
     this.setQuery({
         
     })
 
-    console.log(this.getQuery());   
+    console.log(query);   
     
 })
 

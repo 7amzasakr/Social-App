@@ -12,7 +12,8 @@ exports.routes = {
     base: "/users",
     signup: "/signup", //POST
     login: "/login", //POST
-    profile: "/me", //GET
+    profile: "/me", //GET,
+    confirmEmail: "/confirm-email", //POST
     profileImage: "/profile-image", //PATCH
 };
 router.post(exports.routes.signup, (0, success_res_1.successRes)(async (req, res) => {
@@ -21,6 +22,14 @@ router.post(exports.routes.signup, (0, success_res_1.successRes)(async (req, res
     return {
         data
     };
+}));
+router.post(exports.routes.confirmEmail, (0, success_res_1.successRes)(async (req, res) => {
+    const { email, otp } = req.body;
+    const { data } = await user_services_1.userServices.confirmDataService({
+        email,
+        otp
+    });
+    return { data };
 }));
 router.post(exports.routes.login, (0, success_res_1.successRes)(async (req, res) => {
     const { identifier, password } = req.body;
